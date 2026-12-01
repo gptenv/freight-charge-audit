@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "fuel_basis_points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "tariff": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "through_grams": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "base_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "zone",
+          "through_grams",
+          "base_cents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "shipments": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "billable_grams": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "accessorial_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "invoiced_cents": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "id",
+          "zone",
+          "billable_grams",
+          "accessorial_cents",
+          "invoiced_cents"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "fuel_basis_points",
+    "tariff",
+    "shipments"
+  ],
+  "additionalProperties": false
+}

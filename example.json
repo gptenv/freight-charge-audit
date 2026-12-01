@@ -1,0 +1,51 @@
+{
+  "request": {
+    "fuel_basis_points": 500,
+    "tariff": [
+      {
+        "zone": "A",
+        "through_grams": 1000,
+        "base_cents": 630
+      },
+      {
+        "zone": "A",
+        "through_grams": 2000,
+        "base_cents": 930
+      }
+    ],
+    "shipments": [
+      {
+        "id": "x",
+        "zone": "A",
+        "billable_grams": 1000,
+        "accessorial_cents": 10,
+        "invoiced_cents": 700
+      },
+      {
+        "id": "y",
+        "zone": "A",
+        "billable_grams": 2001,
+        "accessorial_cents": 0,
+        "invoiced_cents": 1200
+      }
+    ]
+  },
+  "result": {
+    "rated_shipments": 1,
+    "unrated_shipments": 1,
+    "rated_variance_cents": 28,
+    "shipments": [
+      {
+        "id": "x",
+        "base_cents": 630,
+        "fuel_cents": 32,
+        "expected_cents": 672,
+        "variance_cents": 28
+      },
+      {
+        "id": "y",
+        "issue": "no_matching_band"
+      }
+    ]
+  }
+}
